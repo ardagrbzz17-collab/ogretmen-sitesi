@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Öğretmenler Günü Kutlu Olsun</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: radial-gradient(circle at top, #ffe5f1 0, #fdddea 30%, #f3f4ff 65%, #f7fcff 100%);
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Arka planda yumuşak şekiller */
+    .bg-shape {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(2px);
+      opacity: 0.55;
+      z-index: -2;
+    }
+
+    .bg1 {
+      width: 320px;
+      height: 320px;
+      background: #ffc8dd;
+      top: -80px;
+      left: -60px;
+    }
+
+    .bg2 {
+      width: 260px;
+      height: 260px;
+      background: #bde0fe;
+      bottom: -70px;
+      right: -40px;
+    }
+
+    .bg3 {
+      width: 220px;
+      height: 220px;
+      background: #ffdfd3;
+      top: 50%;
+      left: 60%;
+      transform: translate(-50%, -50%);
+      opacity: 0.35;
+    }
+
+    .card {
+      max-width: 650px;
+      width: 100%;
+      background: #ffffffee;
+      border-radius: 24px;
+      padding: 26px 26px 22px;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.18);
+      position: relative;
+      overflow: hidden;
+
+      /* Giriş animasyonu */
+      opacity: 0;
+      transform: translateY(20px) scale(0.97);
+      animation: popIn 0.9s ease-out forwards;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      background: rgba(255, 214, 165, 0.4);
+      top: -80px;
+      right: -40px;
+      z-index: -1;
+    }
+
+    .card::after {
+      content: "";
+      position: absolute;
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      background: rgba(189, 224, 254, 0.45);
+      bottom: -90px;
+      left: -40px;
+      z-index: -1;
+    }
+
+    @keyframes popIn {
+      0% {
+        opacity: 0;
+        transform: translateY(30px) scale(0.9);
+      }
+      60% {
+        opacity: 1;
+        transform: translateY(-6px) scale(1.02);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .card:hover {
+      transform: translateY(-4px) scale(1.01);
+      transition: transform 0.25s ease-out;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: #ffe6b5;
+      color: #7a4b00;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .badge span {
+      font-size: 16px;
+    }
+
+    h1 {
+      font-size: 26px;
+      color: #333;
+      margin-bottom: 8px;
+    }
+
+    .teacher-name {
+      font-size: 18px;
+      color: #555;
+      margin-bottom: 16px;
+    }
+
+    .message {
+      font-size: 16px;
+      line-height: 1.7;
+      color: #444;
+      margin-bottom: 18px;
+      white-space: pre-line;
+    }
+
+    .quote {
+      font-size: 14px;
+      color: #666;
+      font-style: italic;
+      border-left: 3px solid #ffd18a;
+      padding-left: 10px;
+      margin-bottom: 16px;
+    }
+
+    .footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      font-size: 14px;
+      color: #555;
+      margin-top: 6px;
+      flex-wrap: wrap;
+    }
+
+    .signature {
+      font-weight: 600;
+      font-size: 15px;
+    }
+
+    .heart {
+      font-size: 18px;
+      animation: beat 1.2s infinite ease-in-out;
+      display: inline-block;
+      transform-origin: center;
+    }
+
+    @keyframes beat {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.15); }
+    }
+
+    .small-note {
+      font-size: 11px;
+      color: #888;
+      margin-top: 4px;
+    }
+
+    /* Konfeti */
+    .confetti {
+      position: fixed;
+      top: -10px;
+      width: 8px;
+      height: 14px;
+      border-radius: 3px;
+      opacity: 0.9;
+      pointer-events: none;
+      z-index: 999;
+      animation: fall linear forwards;
+    }
+
+    @keyframes fall {
+      0% {
+        transform: translate3d(0, -10px, 0) rotate(0deg);
+      }
+      100% {
+        transform: translate3d(0, 110vh, 0) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .card {
+        padding: 22px 18px 20px;
+        border-radius: 18px;
+      }
+      h1 {
+        font-size: 22px;
+      }
+      .teacher-name {
+        font-size: 16px;
+      }
+      .message {
+        font-size: 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Arka plan şekilleri -->
+  <div class="bg-shape bg1"></div>
+  <div class="bg-shape bg2"></div>
+  <div class="bg-shape bg3"></div>
+
+  <div class="card">
+    <div class="badge">
+      <span>📚</span> 24 Kasım Öğretmenler Günü
+    </div>
+
+    <h1>Öğretmenler Gününüz Kutlu Olsun</h1>
+
+    <!-- İsim burada sadece bir kez kullanılıyor -->
+    <div class="teacher-name">Sevgili <strong>Fatma öğretmenim</strong>,</div>
+
+    <!-- DUYGUSAL MESAJ -->
+    <div class="message">
+Fatma öğretmenim,  
+hayatta insanın gerçekten değer gördüğünü hissettiği anlar vardır ya…  
+Ben o duyguyu en çok sizin yanınızdayken yaşadım.
+
+Zorlandığımda destek oldunuz,  
+yanlış yaptığımda sabırla yol gösterdiniz,  
+başardığımda ise sevinci benimle birlikte paylaştınız.
+
+Bana sadece ders değil;  
+güvenmeyi, emek vermeyi ve iyi bir insan olmayı da öğrettiniz.  
+Bunların hepsi bugün olduğum kişiye eklenen birer iz bıraktı bende.
+
+Bugün, Öğretmenler Gününüzü kutlarken  
+en çok da şunu söylemek istiyorum:  
+İyi ki yanımdaydınız hocam.  
+İyi ki varsınız.
+    </div>
+
+    <div class="quote">
+      “Bir toplumu gerçek anlamda değiştirenler, elindeki tebeşirle
+      sessizce dünyayı güzelleştiren öğretmenlerdir.”
+    </div>
+
+    <div class="footer">
+      <div>
+        <span class="signature">Sevgi ve saygılarımla, <strong>Arda</strong></span><br>
+        <span class="small-note">Bu sayfa fatma çoban için özel olarak hazırlandı herhangi bir benzer kopyası yoktur.</span>
+      </div>
+      <div class="heart">❤️</div>
+    </div>
+  </div>
+
+  <script>
+    function launchConfetti() {
+      const colors = [
+        "#ffb3c6",
+        "#ffc8dd",
+        "#bde0fe",
+        "#c8e7ff",
+        "#ffdfd3",
+        "#ffe5ec"
+      ];
+
+      const numPieces = 140;
+
+      for (let i = 0; i < numPieces; i++) {
+        const conf = document.createElement("div");
+        conf.classList.add("confetti");
+
+        // Rastgele renk ve pozisyon
+        const color = colors[Math.floor(Math.random() * colors.length)];
+        conf.style.backgroundColor = color;
+        conf.style.left = Math.random() * 100 + "vw";
+
+        // Farklı hız ve gecikme
+        const duration = 2 + Math.random() * 1.8; // 2 - 3.8 sn
+        const delay = Math.random() * 0.7;       // 0 - 0.7 sn
+        conf.style.animationDuration = duration + "s";
+        conf.style.animationDelay = delay + "s";
+
+        document.body.appendChild(conf);
+
+        // Bittiğinde sil
+        setTimeout(() => {
+          conf.remove();
+        }, (duration + delay) * 1000 + 200);
+      }
+    }
+
+    window.addEventListener("load", () => {
+      launchConfetti();
+    });
+  </script>
+</body>
+</html>
